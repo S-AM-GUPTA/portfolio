@@ -74,14 +74,8 @@ export function GithubSection() {
     fetchGitHubData();
   }, []);
 
-  // Transform calendar data safely without triggering re-render loops
+  // Pure transform calendar data function without state side effects during render
   const handleCalendarTransform = useCallback((data: any[]) => {
-    if (Array.isArray(data) && data.length > 0) {
-      const total = data.reduce((acc: number, day: any) => acc + (day.count || 0), 0);
-      if (total > 0) {
-        setGithubData((prev) => (prev.contributions === total.toString() ? prev : { ...prev, contributions: total.toString() }));
-      }
-    }
     return data;
   }, []);
 

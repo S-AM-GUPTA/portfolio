@@ -2,8 +2,6 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles, Code2, Globe } from "lucide-react";
-import { Hero3DCard } from "@/components/animations/hero-3d-card";
-import { Hero3DParticles } from "@/components/animations/hero-3d-particles";
 
 export function Hero() {
   const containerVariants: import("framer-motion").Variants = {
@@ -27,17 +25,14 @@ export function Hero() {
   };
 
   return (
-    <section className="relative min-h-screen lg:h-[100dvh] flex flex-col justify-between pt-24 lg:pt-28 pb-8 bg-[#0a0705] overflow-hidden">
+    <section className="relative min-h-screen lg:h-[100dvh] flex flex-col justify-between pt-28 sm:pt-32 lg:pt-28 pb-8 bg-[#0a0705] overflow-hidden">
       
-      {/* Three.js Interactive 3D Background Particles & Cyber Mesh */}
-      <Hero3DParticles />
-
       {/* DESKTOP BACKGROUND PHOTO (Hidden on mobile) */}
       <div className="hidden lg:block absolute inset-0 z-0 overflow-hidden select-none">
         <img 
           src="/hero-bg.png" 
           alt="Saksham Gupta Profile" 
-          className="absolute inset-x-0 top-[84px] lg:top-[92px] w-full h-[calc(100%-84px)] lg:h-[calc(100%-92px)] object-cover object-[15%_0%] opacity-90"
+          className="absolute inset-x-0 top-[84px] lg:top-[92px] w-full h-[calc(100%-84px)] lg:h-[calc(100%-92px)] object-cover object-[15%_0%] opacity-100"
         />
         
         {/* Soft Right Vignette behind Text */}
@@ -52,21 +47,20 @@ export function Hero() {
 
       <div className="container mx-auto px-6 md:px-12 relative z-10 flex flex-col lg:flex-row items-center justify-between my-auto gap-8">
         
-        {/* MOBILE & TABLET 3D PHOTO CARD - Preserves 100% natural aspect ratio of hero-bg1.png (492x576) with 3D framing */}
-        <div className="w-full lg:hidden flex flex-col items-center mt-2 sm:mt-4 z-10">
-          <div className="max-w-[360px] sm:max-w-[420px] w-full aspect-[492/576]">
-            <Hero3DCard imageSrc="/hero-bg1.png" isMobile={true} className="w-full h-full" />
+        {/* MOBILE & TABLET PHOTO - Preserves 100% natural aspect ratio of hero-bg1.png (492x576) with zero cropping */}
+        <div className="w-full lg:hidden flex flex-col items-center mt-2 sm:mt-4">
+          <div className="max-w-[360px] sm:max-w-[420px] w-full aspect-[492/576] rounded-2xl overflow-hidden border-[2.5px] border-[#2b1a05] bg-[#0a0705] shadow-[6px_6px_0_#2b1a05] relative">
+            <img 
+              src="/hero-bg1.png" 
+              alt="Saksham Gupta" 
+              className="w-full h-full object-contain" 
+            />
           </div>
         </div>
 
-        {/* DESKTOP INTERACTIVE 3D PERSPECTIVE CARD - Floating on Left side */}
-        <div className="hidden lg:block w-[42%] xl:w-[38%] h-[480px] xl:h-[540px] relative z-10 my-auto">
-          <Hero3DCard imageSrc="/hero-bg1.png" className="w-full h-full" />
-        </div>
-
-        {/* EDITORIAL TEXT COLUMN (Right-aligned on desktop) */}
+        {/* EDITORIAL TEXT COLUMN (Below image on mobile, right-aligned on desktop) */}
         <motion.div 
-          className="w-full lg:w-[54%] xl:w-[50%] flex flex-col items-start text-left z-10"
+          className="w-full lg:w-[56%] xl:w-[52%] lg:ml-auto flex flex-col items-start text-left z-10"
           variants={containerVariants}
           initial="hidden"
           animate="visible"
